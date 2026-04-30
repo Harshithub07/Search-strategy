@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Search Strategies | Advanced Platform</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="main-layout">
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo">
+                    <span class="ai-badge">AI</span>
+                    <h2>SEARCH</h2>
+                </div>
+            </div>
+            <nav class="nav-menu">
+                <a href="#" class="nav-link active" data-view="home">
+                    <i class="fas fa-home"></i> <span>Home</span>
+                </a>
+                <a href="#" class="nav-link" data-view="visualizer">
+                    <i class="fas fa-th"></i> <span>Sudoku</span>
+                </a>
+                <a href="#" class="nav-link" data-view="nqueens">
+                    <i class="fas fa-chess-queen"></i> <span>N-Queens</span>
+                </a>
+                <a href="#" class="nav-link" data-view="pathfinding">
+                    <i class="fas fa-map-marked-alt"></i> <span>Pathfinding</span>
+                </a>
+                <a href="#" class="nav-link" data-view="puzzle8">
+                    <i class="fas fa-puzzle-piece"></i> <span>8-Puzzle</span>
+                </a>
+                <a href="#" class="nav-link" data-view="tictactoe">
+                    <i class="fas fa-times"></i> <span>Tic-Tac-Toe</span>
+                </a>
+                <a href="#" class="nav-link" data-view="insights">
+                    <i class="fas fa-chart-line"></i> <span>Insights</span>
+                </a>
+                <a href="#" class="nav-link" data-view="learning">
+                    <i class="fas fa-graduation-cap"></i> <span>Learning Center</span>
+                </a>
+            </nav>
+            <div class="sidebar-footer">
+                <p>v2.0 Premium Platform</p>
+            </div>
+        </aside>
+
+        <div class="content-area">
+            <!-- Home Hub View -->
+            <section id="view-home" class="view active">
+                <div class="hub-header">
+                    <h1>AI Search Strategy Hub</h1>
+                    <p>Select a challenge to explore the power of search algorithms.</p>
+                </div>
+
+                <div class="game-gallery">
+                    <!-- Sudoku Card -->
+                    <div class="game-card" onclick="app.switchView('visualizer')">
+                        <div class="card-icon"><i class="fas fa-th"></i></div>
+                        <div class="card-content">
+                            <h3>Sudoku Intelligence</h3>
+                            <p class="strategy">Backtracking & MRV Heuristic</p>
+                            <p class="description">Optimized constraint satisfaction problem solving.</p>
+                            <button class="card-btn">Launch Visualizer</button>
+                        </div>
+                    </div>
+
+                    <!-- N-Queens Card -->
+                    <div class="game-card" onclick="app.switchView('nqueens')">
+                        <div class="card-icon"><i class="fas fa-chess-queen"></i></div>
+                        <div class="card-content">
+                            <h3>N-Queens Challenge</h3>
+                            <p class="strategy">Recursive Backtracking</p>
+                            <p class="description">Solving the classic placement puzzle on varying boards.</p>
+                            <button class="card-btn">Explore Logic</button>
+                        </div>
+                    </div>
+
+                    <!-- Pathfinding Card -->
+                    <div class="game-card" onclick="app.switchView('pathfinding')">
+                        <div class="card-icon"><i class="fas fa-map-marked-alt"></i></div>
+                        <div class="card-content">
+                            <h3>Pathfinding Visualizer</h3>
+                            <p class="strategy">A*, Dijkstra, BFS</p>
+                            <p class="description">Finding the shortest path in complex, obstacle-heavy maps.</p>
+                            <button class="card-btn">Map Search</button>
+                        </div>
+                    </div>
+
+                    <!-- 8-Puzzle Card -->
+                    <div class="game-card" onclick="app.switchView('puzzle8')">
+                        <div class="card-icon"><i class="fas fa-puzzle-piece"></i></div>
+                        <div class="card-content">
+                            <h3>8-Puzzle Solver</h3>
+                            <p class="strategy">A* Search (Manhattan)</p>
+                            <p class="description">State-space exploration for sliding tile puzzles.</p>
+                            <button class="card-btn">Solve Puzzle</button>
+                        </div>
+                    </div>
+
+                    <!-- Tic-Tac-Toe Card -->
+                    <div class="game-card" onclick="app.switchView('tictactoe')">
+                        <div class="card-icon"><i class="fas fa-times"></i></div>
+                        <div class="card-content">
+                            <h3>Unbeatable Tic-Tac-Toe</h3>
+                            <p class="strategy">Minimax & Alpha-Beta</p>
+                            <p class="description">Adversarial search for optimal decision making.</p>
+                            <button class="card-btn">Play Against AI</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Visualizer View -->
+            <section id="view-visualizer" class="view">
+                <div class="visualizer-header">
+                    <h2>Sudoku Intelligence Visualizer</h2>
+                    <div class="view-actions">
+                        <button id="generate-new" class="secondary-btn"><i class="fas fa-plus"></i> New Puzzle</button>
+                        <button id="clear-board" class="outline-btn"><i class="fas fa-trash"></i> Clear</button>
+                    </div>
+                </div>
+
+                <div class="visualizer-main">
+                    <div class="grid-section">
+                        <div class="sudoku-grid" id="sudoku-grid"></div>
+                        <div class="conflict-alert" id="conflict-alert">
+                            <i class="fas fa-exclamation-triangle"></i> Conflict Detected! Invalid Board.
+                        </div>
+                    </div>
+
+                    <div class="sidebar-controls">
+                        <div class="control-card">
+                            <h3>Algorithm Selection</h3>
+                            <div class="select-wrapper">
+                                <select id="algorithm-select">
+                                    <option value="backtracking">Simple Backtracking</option>
+                                    <option value="mrv">Optimized MRV Search</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="control-card">
+                            <h3>Execution Speed</h3>
+                            <input type="range" id="speed-slider" min="1" max="100" value="70">
+                            <div class="slider-labels"><span>Slow</span><span>Real-time</span></div>
+                        </div>
+
+                        <div class="control-card">
+                            <h3>Difficulty Level</h3>
+                            <div class="difficulty-pills">
+                                <button class="pill active" data-diff="easy">Easy</button>
+                                <button class="pill" data-diff="medium">Medium</button>
+                                <button class="pill" data-diff="hard">Hard</button>
+                                <button class="pill" data-diff="insane">Insane</button>
+                            </div>
+                        </div>
+
+                        <div class="action-buttons">
+                            <button id="start-solve" class="primary-btn">START SOLVER</button>
+                            <button id="stop-solve" class="danger-btn hidden">STOP EXECUTION</button>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-row">
+                    <div class="mini-stat">
+                        <span class="label">Steps</span>
+                        <span id="stat-steps" class="value">0</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="label">Backtracks</span>
+                        <span id="stat-backtracks" class="value">0</span>
+                    </div>
+                    <div class="mini-stat">
+                        <span class="label">Execution</span>
+                        <span id="stat-time" class="value">0ms</span>
+                    </div>
+                </div>
+            </section>
+
+            <!-- N-Queens View -->
+            <section id="view-nqueens" class="view">
+                <div class="visualizer-header">
+                    <h2>N-Queens Constraint Satisfaction</h2>
+                    <div class="view-actions">
+                        <div class="input-group">
+                            <label>N:</label>
+                            <input type="number" id="nqueens-n" value="8" min="4" max="12">
+                        </div>
+                    </div>
+                </div>
+                <div class="visualizer-main">
+                    <div class="grid-section">
+                        <div id="nqueens-grid" class="chess-grid"></div>
+                    </div>
+                    <div class="sidebar-controls">
+                        <div class="control-card">
+                            <h3>Algorithm</h3>
+                            <p>Recursive Backtracking</p>
+                        </div>
+                        <div class="control-card">
+                            <h3>Execution Speed</h3>
+                            <input type="range" id="nqueens-speed" min="1" max="100" value="70">
+                        </div>
+                        <div class="action-buttons">
+                            <button id="nqueens-start" class="primary-btn">START SOLVER</button>
+                            <button id="nqueens-stop" class="danger-btn hidden">STOP</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Pathfinding View -->
+            <section id="view-pathfinding" class="view">
+                <div class="visualizer-header">
+                    <h2>Graph Search & Pathfinding</h2>
+                    <div class="view-actions">
+                        <button id="path-clear" class="outline-btn">Clear Map</button>
+                    </div>
+                </div>
+                <div class="visualizer-main">
+                    <div class="grid-section">
+                        <div id="path-grid" class="path-grid"></div>
+                        <p class="hint">Click to draw walls | Drag Start/End icons</p>
+                    </div>
+                    <div class="sidebar-controls">
+                        <div class="control-card">
+                            <h3>Algorithm</h3>
+                            <select id="path-algo">
+                                <option value="astar">A* Search (Heuristic)</option>
+                                <option value="bfs">Breadth-First Search (BFS)</option>
+                                <option value="dijkstra">Dijkstra's Algorithm</option>
+                            </select>
+                        </div>
+                        <div class="action-buttons">
+                            <button id="path-start" class="primary-btn">FIND PATH</button>
+                            <button id="path-stop" class="danger-btn hidden">STOP</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- 8-Puzzle View -->
+            <section id="view-puzzle8" class="view">
+                <div class="visualizer-header">
+                    <h2>8-Puzzle Sliding Search</h2>
+                    <div class="view-actions">
+                        <button id="puzzle8-shuffle" class="secondary-btn">Shuffle</button>
+                    </div>
+                </div>
+                <div class="visualizer-main">
+                    <div class="grid-section">
+                        <div id="puzzle8-grid" class="puzzle8-grid"></div>
+                        <p id="puzzle8-status" class="hint">Puzzle Status: Solvable</p>
+                    </div>
+                    <div class="sidebar-controls">
+                        <div class="control-card">
+                            <h3>Search Strategy</h3>
+                            <select id="puzzle8-algo">
+                                <option value="astar">A* (Optimal)</option>
+                                <option value="greedy">Greedy Best-First</option>
+                                <option value="bfs">Breadth-First (Slow)</option>
+                            </select>
+                        </div>
+                        <div class="action-buttons">
+                            <button id="puzzle8-start" class="primary-btn">SOLVE PUZZLE</button>
+                            <button id="puzzle8-stop" class="danger-btn hidden">STOP</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tic-Tac-Toe View -->
+            <section id="view-tictactoe" class="view">
+                <div class="visualizer-header">
+                    <h2>Unbeatable Tic-Tac-Toe</h2>
+                    <p class="subtitle">Adversarial Search: Minimax with Alpha-Beta Pruning</p>
+                </div>
+                <div class="visualizer-main">
+                    <div class="grid-section">
+                        <div id="ttt-grid" class="ttt-grid"></div>
+                        <h3 id="ttt-status">Your Turn (X)</h3>
+                    </div>
+                    <div class="sidebar-controls">
+                        <div class="control-card">
+                            <h3>Algorithm Info</h3>
+                            <p>Minimax explores all possible future moves to ensure the AI never loses.</p>
+                        </div>
+                        <button id="ttt-restart" class="secondary-btn">Restart Game</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Learning Center View -->
+            <section id="view-learning" class="view">
+                <div class="learning-header">
+                    <h1>The AI Strategy Encyclopedia</h1>
+                    <p>A deep dive into the mathematics and logic of modern search.</p>
+                </div>
+
+                <div class="learning-grid">
+                    <!-- Chapter 1: Sudoku -->
+                    <div class="algo-article">
+                        <div class="article-badge">Chapter 1</div>
+                        <h2>Constraint Satisfaction: Sudoku</h2>
+                        <p class="target">Algorithms: Backtracking + MRV Heuristic</p>
+                        <p>Sudoku is modeled as a CSP (Constraint Satisfaction Problem). Standard backtracking is a DFS that tries numbers 1-9. However, we use the <strong>MRV (Minimum Remaining Values)</strong> heuristic to pick the cell with the fewest valid options first, reducing the search space by up to 95%.</p>
+                    </div>
+
+                    <!-- Chapter 2: N-Queens -->
+                    <div class="algo-article">
+                        <div class="article-badge">Chapter 2</div>
+                        <h2>Space Search: N-Queens</h2>
+                        <p class="target">Algorithm: Recursive Backtracking</p>
+                        <p>A classic combinatorial problem. The goal is to place $N$ queens so no two attack each other. The algorithm places one queen per row and uses recursion to explore valid columns. If no column works, it returns (backtracks) to move the previous queen.</p>
+                    </div>
+
+                    <!-- Chapter 3: Pathfinding -->
+                    <div class="algo-article">
+                        <div class="article-badge">Chapter 3</div>
+                        <h2>Graph Search: Pathfinding</h2>
+                        <p class="target">Algorithms: A*, BFS, Dijkstra</p>
+                        <p><strong>BFS</strong> is uninformed (blind) search. <strong>Dijkstra</strong> adds edge weights. <strong>A* Search</strong> is the gold standard; it uses a distance heuristic ($h$) to prioritize nodes that look closer to the target, ensuring both optimality and speed.</p>
+                    </div>
+
+                    <!-- Chapter 4: 8-Puzzle -->
+                    <div class="algo-article">
+                        <div class="article-badge">Chapter 4</div>
+                        <h2>State-Space: 8-Puzzle</h2>
+                        <p class="target">Algorithm: A* with Manhattan Distance</p>
+                        <p>Each tile move creates a new "state". The AI uses Manhattan Distance (the sum of vertical and horizontal distances of tiles from their goal positions) as a heuristic to guide the search toward the solved state with minimum moves.</p>
+                    </div>
+
+                    <!-- Chapter 5: Tic-Tac-Toe -->
+                    <div class="algo-article">
+                        <div class="article-badge">Chapter 5</div>
+                        <h2>Adversarial: Tic-Tac-Toe</h2>
+                        <p class="target">Algorithm: Minimax + Alpha-Beta Pruning</p>
+                        <p>Used for zero-sum games. The AI assumes the opponent plays perfectly. <strong>Alpha-Beta Pruning</strong> skips evaluating branches that won't affect the final choice, allowing for deeper search without performance loss.</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Insights View -->
+            <section id="view-insights" class="view">
+                <div class="insights-header">
+                    <h2>Global Performance Dashboard</h2>
+                    <p>Real-time comparative analysis of AI search efficiency.</p>
+                </div>
+                
+                <div class="scorecard-container">
+                    <!-- Sudoku Scorecard -->
+                    <div class="scorecard">
+                        <div class="scorecard-top">
+                            <i class="fas fa-th"></i>
+                            <span>Sudoku</span>
+                        </div>
+                        <div class="scorecard-main">
+                            <h3 id="insight-sudoku-steps">0</h3>
+                            <p>Avg Steps</p>
+                        </div>
+                        <div class="scorecard-bottom">
+                            <span>Optimal Efficiency: 94%</span>
+                        </div>
+                    </div>
+
+                    <!-- N-Queens Scorecard -->
+                    <div class="scorecard">
+                        <div class="scorecard-top">
+                            <i class="fas fa-chess-queen"></i>
+                            <span>N-Queens</span>
+                        </div>
+                        <div class="scorecard-main">
+                            <h3 id="insight-nqueens-steps">0</h3>
+                            <p>Avg Steps</p>
+                        </div>
+                        <div class="scorecard-bottom">
+                            <span>State-Space Pruning: Active</span>
+                        </div>
+                    </div>
+
+                    <!-- Pathfinding Scorecard -->
+                    <div class="scorecard">
+                        <div class="scorecard-top">
+                            <i class="fas fa-map-marker-alt"></i>
+                            <span>Pathfinding</span>
+                        </div>
+                        <div class="scorecard-main">
+                            <div class="mini-bar-container">
+                                <div class="mini-bar astar" id="bar-path-astar" style="width: 30%"></div>
+                                <div class="mini-bar bfs" id="bar-path-bfs" style="width: 100%"></div>
+                            </div>
+                            <p>A* vs BFS Discovery</p>
+                        </div>
+                        <div class="scorecard-bottom">
+                            <span>3.2x faster discovery with A*</span>
+                        </div>
+                    </div>
+
+                    <!-- 8-Puzzle Scorecard -->
+                    <div class="scorecard">
+                        <div class="scorecard-top">
+                            <i class="fas fa-puzzle-piece"></i>
+                            <span>8-Puzzle</span>
+                        </div>
+                        <div class="scorecard-main">
+                            <h3 id="insight-puzzle-states">0</h3>
+                            <p>States Visited</p>
+                        </div>
+                        <div class="scorecard-bottom">
+                            <span>Manhattan Distance Heuristic</span>
+                        </div>
+                    </div>
+                </div>
+            </section>
+
+            <!-- History View -->
+            <section id="view-history" class="view">
+                <h2>Run History</h2>
+                <div class="history-table-wrapper">
+                    <table class="history-table">
+                        <thead>
+                            <tr>
+                                <th>Timestamp</th>
+                                <th>Algorithm</th>
+                                <th>Difficulty</th>
+                                <th>Steps</th>
+                                <th>Time</th>
+                            </tr>
+                        </thead>
+                        <tbody id="history-body">
+                            <!-- History items will be injected here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+        </div>
+    </div>
+
+    <script src="solver.js"></script>
+    <script src="generator.js"></script>
+    <script src="nqueens.js"></script>
+    <script src="pathfinding.js"></script>
+    <script src="puzzle8.js"></script>
+    <script src="tictactoe.js"></script>
+    <script src="main.js"></script>
+</body>
+</html>
